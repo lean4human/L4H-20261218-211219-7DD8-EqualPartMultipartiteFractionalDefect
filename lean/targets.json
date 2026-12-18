@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4ad44aff78386e40460980a79a6bbb0b1ed1de4564300ae61c3199e86d4d62bc",
-      "source": {
-        "revision": "fb11b682df398531cb4db1d52fcc82182e5201e8",
-        "path": "README.md",
-        "sha256": "ca5a2c648c1e1b8ebb114f3ebc804722c6ff3a7d17ec41dc582d6ba75ec7e563",
-        "authors": [
-          "Wayne Goddard",
-          "Honghai Xu"
-        ],
-        "locator": "Section 3.3, Conjecture 2, printed page 8 of arXiv version 2. Sections 1 and 2, printed pages 1 and 3, define overlap, vertex defect, and minimum defect.",
-        "prior_credit": "Trureturing's fixed ordinary-coloring theorem supplies a three-color assignment with defect at most three on four parts of size four. Giving every vertex weight one on its assigned color gives the fractional counterexample recorded in the accompanying dossier. Goto and Sano explain the connection between the fashion game with all players rebels and ordinary defect."
-      },
       "reading": {
         "en": {
           "statement": "Let $m,a,k$ be positive integers, and let $G=K_a^{(m)}$ be the complete multipartite graph with $m$ parts of size $a$. A fractional $k$-coloring assigns each vertex $v$ weights $f_1(v),\\ldots,f_k(v)\\ge 0$ with $\\sum_{j=1}^k f_j(v)=1$. If $N_G(v)$ is the neighbor set of $v$, the vertex defect and the defect of the coloring are\n$$\nd_f(v)=\\sum_{w\\in N_G(v)}\\sum_{j=1}^k\\min\\{f_j(v),f_j(w)\\},\n\\qquad \\max_{v\\in V(G)}d_f(v).\n$$\nWrite $D(G,k)$ for the minimum defect over all such colorings. Conjecture 2 asserts that for every $m,a,k$,\n$$\nD(K_a^{(m)},k)=\\bigl(\\lceil m/k\\rceil-1\\bigr)a.\n$$\nThis means that some fractional coloring has every vertex defect at most the proposed value and that every fractional coloring has a vertex whose defect is at least that value.",
@@ -36,7 +23,44 @@
           "title": "Goddard–Xu 关于各部大小相同的完全多部图最小分数缺陷的猜想",
           "value": "该猜想为各部大小相同的完全多部图提出了最小分数缺陷的公式，用来衡量拆分颜色权重时能把最严重的顶点重叠降到多少。形式化明确了可用的颜色权重及最小值所需的两个条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The one-part case has an empty neighbor sum. A single color forces weight one and defect (m−1)a. If the palette has at least as many colors as parts, distinct part colors attain zero.",
+        "correspondence": {
+          "conclusion": "The existential conjunct provides a feasible coloring at most the bound. The universal conjunct requires a vertex at least at the bound for each feasible coloring.",
+          "correspondence": "Every coloring has a maximizing vertex on this finite nonempty graph. The feasible product of simplices is compact and the maximum defect is continuous, so the minimum is attained and the source equality is equivalent to both conjuncts.",
+          "definitions": "Sections 1 and 2, printed pages 1 and 3, use nonnegative real weights of total one and sum coordinatewise minima over neighbors. Defect is the maximum over vertices.",
+          "hypotheses": "The part count, common part size and palette size are all positive integers. The graph has all cross-part edges and independent parts, with zero weights allowed.",
+          "reviewer": "site-review-iwcZv1rqO9q9iK05mQocZdQzJ7vuBOqRl7ltPscbdOg",
+          "scope": "The target covers the complete numbered conjecture over all positive triples. The source proves special cases. The subsequent conjectural identity for arbitrary graph compositions is a separate claim.",
+          "source_statement": "Goddard–Xu, arXiv:1702.01442v2, Section 3.3, Conjecture 2, printed page 8, asserts the ceiling formula for the minimum fractional defect of the complete equipartite graph."
+        },
+        "dependencies": "The frozen target uses Mathlib adjacency, finite sums, arithmetic and real minimum. The later refutation uses a fixed Trureturing ordinary witness and the same neighbor set, with the monochromatic transfer justified by the original definitions.",
+        "domains": "Vertices range over Fin m × Fin a and available colors over Fin k. Index j in Fin k corresponds to the source color numbered j plus one. The weights range over the reals and may vary within each part.",
+        "evidence": {
+          "audit_sha256": "48432f6212047f3777e982fafe7aea779b645650235fa61ae1772e6881778329",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f65f59f59e30b2cf964f9249b8be39e5fffb103052b911e50900512ad9d328b0"
+        },
+        "nonvacuity": "Positivity makes both the vertex set and palette nonempty. Unit weight on any fixed palette element provides a feasible assignment, and the finite vertex maximum is attained.",
+        "preparer": "site-publication-fb11b682df398531cb4db1d52fcc82182e5201e8",
+        "reviewer": "site-review-iwcZv1rqO9q9iK05mQocZdQzJ7vuBOqRl7ltPscbdOg",
+        "source_sha256": "ca5a2c648c1e1b8ebb114f3ebc804722c6ff3a7d17ec41dc582d6ba75ec7e563",
+        "target_digest": "4ad44aff78386e40460980a79a6bbb0b1ed1de4564300ae61c3199e86d4d62bc"
+      },
+      "source": {
+        "authors": [
+          "Wayne Goddard",
+          "Honghai Xu"
+        ],
+        "locator": "Section 3.3, Conjecture 2, printed page 8 of arXiv version 2. Sections 1 and 2, printed pages 1 and 3, define overlap, vertex defect, and minimum defect.",
+        "path": "README.md",
+        "prior_credit": "Trureturing's fixed ordinary-coloring theorem supplies a three-color assignment with defect at most three on four parts of size four. Giving every vertex weight one on its assigned color gives the fractional counterexample recorded in the accompanying dossier. Goto and Sano explain the connection between the fashion game with all players rebels and ordinary defect.",
+        "revision": "fb11b682df398531cb4db1d52fcc82182e5201e8",
+        "sha256": "ca5a2c648c1e1b8ebb114f3ebc804722c6ff3a7d17ec41dc582d6ba75ec7e563"
+      },
+      "state": "ready",
+      "target_digest": "4ad44aff78386e40460980a79a6bbb0b1ed1de4564300ae61c3199e86d4d62bc"
     }
   }
 }
