@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cases m = 1, a = 1 and k = 1 are included. Parameter value zero falls outside the positivity premises.",
+      "clause": "positive_parameters",
+      "conclusion": "Every positive triple is included, including a palette larger than the vertex set and cases where k fails to divide m.",
+      "definitions": "The integers m, a and k designate part count, common part size and available palette size respectively.",
+      "dependencies": "Only elementary natural number quantification and positivity are used in this part of the target statement.",
+      "hypotheses": "The three strict positivity premises in Lean give exactly the nonempty counts used by the source construction.",
+      "nonvacuity": "The triple m = 4, a = 4, k = 3 makes each premise true and is a feasible instance of the universal claim.",
+      "quantifiers": "All three parameters are quantified before both bounds, so both bounds apply at every admissible triple.",
+      "scope_and_credit": "Section 3.3 names the complete equipartite family and Conjecture 2 states a general formula for that family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One part gives an empty neighbor set, while one vertex in each part gives a complete graph.",
+      "clause": "equipartite_graph",
+      "conclusion": "The graph exactly represents the composition of the complete graph on m vertices with the edgeless graph on a vertices.",
+      "definitions": "Mathlib's complete equipartite graph has distinct first coordinates as its adjacency condition.",
+      "dependencies": "The pinned Mathlib definition and its adjacency lemma identify precisely which vertices belong to each neighbor finset.",
+      "hypotheses": "Every part has the same positive size a, and every vertex type is a finite product indexed by the prescribed dimensions.",
+      "nonvacuity": "The vertex indexed by zero within part zero exists under the positivity assumptions on the two part parameters.",
+      "quantifiers": "Each vertex is a pair of a part index and a within-part index, and its neighbor finset ranges over all adjacent pairs.",
+      "scope_and_credit": "The graph definition is from Goddard–Xu Section 3.3, which describes the replacement of vertices by independent sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A color coordinate may vanish everywhere. With one available color, the normalization forces its weight to be one.",
+      "clause": "fractional_weights",
+      "conclusion": "The valid Lean functions give exactly the fractional weight assignments used to define the paper's objective.",
+      "definitions": "A coloring is a function on the vertex set and finite palette with real-valued coordinates.",
+      "dependencies": "The definition uses finite sums over all palette elements and the ordered field of real numbers.",
+      "hypotheses": "Only coordinatewise nonnegativity and total one per vertex constrain the assignment. Together they give an upper bound of one per coordinate.",
+      "nonvacuity": "Giving each vertex unit weight on any single allowed color produces a coloring satisfying both requirements.",
+      "quantifiers": "Nonnegativity is required for every vertex and color pair. The normalization equality is required for every vertex.",
+      "scope_and_credit": "The feasibility conditions come from Goddard–Xu Sections 1 and 2 and include ordinary monochromatic colorings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty neighbor finset contributes zero. Monochromatic neighbors give overlap one for equal colors and zero for unequal colors.",
+      "clause": "overlap_and_defect",
+      "conclusion": "The double sum is the vertex defect in Equation (1). The two target bounds use it to express the coloring's maximum defect.",
+      "definitions": "Each inner summand is the smaller of the two vertices' weights at that color, exactly the source overlap.",
+      "dependencies": "The two finite sums use the Mathlib graph's neighbor finset and the real order's minimum.",
+      "hypotheses": "The graph supplies the neighbor set. Feasible colorings make all minima nonnegative and need no other overlap assumption.",
+      "nonvacuity": "For two adjacent vertices sharing an assigned ordinary color, the shared unit coordinate makes their overlap one.",
+      "quantifiers": "For a fixed vertex the outer sum visits every neighbor once and the inner sum visits every color once.",
+      "scope_and_credit": "The formula is from Goddard–Xu Equation (1), and Section 1 explicitly identifies the ordinary-coloring specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 the expression gives (m−1)a. For k at least m it gives zero, and at (4,4,3) it gives four.",
+      "clause": "proposed_value",
+      "conclusion": "Multiplying by the common part size and casting to the reals gives the precise nonnegative value on the right side of the source formula.",
+      "definitions": "Natural division floors (m+k−1)/k, which equals the ceiling of m/k when k is positive.",
+      "dependencies": "The formula depends on natural-number division and the order-preserving cast from the naturals to the reals.",
+      "hypotheses": "The positive numerator parameter m ensures the ceiling is at least one, so subtracting one in the natural numbers is exact.",
+      "nonvacuity": "At the positive instance (4,4,3), the expression evaluates to a positive bound that can be compared directly with the witness defect.",
+      "quantifiers": "The same conjectured value is computed for each admissible triple and used unchanged in both inequalities.",
+      "scope_and_credit": "The proposed value comes from Conjecture 2. Proposition 5 establishes its divisible special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k is at least m, giving each part its own color realizes the proposed zero bound.",
+      "clause": "attainment_upper_bound",
+      "conclusion": "The conjunct supplies a feasible maximum at most the candidate minimum. Together with the other conjunct the same coloring attains equality.",
+      "definitions": "A maximum on a finite nonempty vertex set is at most the proposed value exactly when all individual defects are at most it.",
+      "dependencies": "The correspondence uses finiteness of the vertices and the source definitions of feasible coloring and vertex defect.",
+      "hypotheses": "The witness satisfies both weight conditions and has exactly the graph and palette fixed by the outer parameters.",
+      "nonvacuity": "Dividing the m parts among k color classes with no more than the ceiling number of parts of any color provides an upper-bound witness.",
+      "quantifiers": "For each positive triple there exists a feasible coloring, and the bound applies to every vertex of that coloring.",
+      "scope_and_credit": "The attainment clause is part of the original minimum assertion. Goddard–Xu Section 2 explains why the minimum exists.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the proposed value is zero every vertex meets the bound by nonnegativity. A positive witness can strictly violate the bound.",
+      "clause": "universal_lower_bound",
+      "conclusion": "The conjunct requires every feasible coloring's worst vertex defect to be at least the proposed value.",
+      "definitions": "The lower bound on a finite maximum is equivalent to the existence of some vertex meeting that lower bound.",
+      "dependencies": "The negation uses the existence direction of the fixed Trureturing threshold and equality of ordinary defect with defect under unit color weights.",
+      "hypotheses": "The implication assumes exactly admissible fractional weights. It applies to split weights and to zero–one weights.",
+      "nonvacuity": "At four parts of size four with three colors, the split ordinary assignment gives feasible fractional defect three everywhere after transfer.",
+      "quantifiers": "For every feasible coloring there exists a vertex meeting the lower bound. Its choice can depend on the coloring.",
+      "scope_and_credit": "The lower bound is Goddard–Xu's claim. The later Trureturing dossier supplies a transferred witness with maximum three against the proposed four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f65f59f59e30b2cf964f9249b8be39e5fffb103052b911e50900512ad9d328b0",
+  "repository": "lean4human/L4H-20261218-211219-7DD8-EqualPartMultipartiteFractionalDefect",
+  "reviewer_operation": "site-review-iwcZv1rqO9q9iK05mQocZdQzJ7vuBOqRl7ltPscbdOg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Goddard–Xu's Conjecture 2 in Section 3.3 quantifies over every positive part count, equal part size and palette size. Sections 1 and 2 fix all admissible weights and the overlap objective. The finite nonempty graph has a vertex of maximum defect for each coloring, and compactness and continuity ensure an optimizing coloring exists. The two Lean conjuncts consequently express the exact minimum claimed by the authors. The ordinary three-color witness transfers to a fractional coloring on four parts of size four and violates the conjectured lower bound, answering the full universal claim.",
+  "source_digest": "ca5a2c648c1e1b8ebb114f3ebc804722c6ff3a7d17ec41dc582d6ba75ec7e563",
+  "target_id": "proposition"
+}

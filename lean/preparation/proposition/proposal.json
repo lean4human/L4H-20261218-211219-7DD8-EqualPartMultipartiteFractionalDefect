@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,a,k$ be positive integers,",
+      "id": "positive_parameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (m a k : ℕ), 0 < m → 0 < a → 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parts are independent. Two vertices in different parts are adjacent.",
+      "id": "equipartite_graph",
+      "lean_fragment": "    (f : Fin m × Fin a → Fin k → ℝ) (v : Fin m × Fin a) : ℝ :=\n  ∑ w ∈ (SimpleGraph.completeEquipartiteGraph m a).neighborFinset v,\n    ∑ j, min (f v j) (f w j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fractional $k$-coloring assigns each vertex $v$ weights $f_1(v),\\ldots,f_k(v)\\ge 0$ with $\\sum_{j=1}^k f_j(v)=1$.",
+      "id": "fractional_weights",
+      "lean_fragment": "def GoddardXu.isFractionalColoring {m a k : ℕ}\n    (f : Fin m × Fin a → Fin k → ℝ) : Prop :=\n  (∀ v j, 0 ≤ f v j) ∧ ∀ v, ∑ j, f v j = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $N_G(v)$ is the neighbor set of $v$, the vertex defect and the defect of the coloring are\n$$\nd_f(v)=\\sum_{w\\in N_G(v)}\\sum_{j=1}^k\\min\\{f_j(v),f_j(w)\\},\n\\qquad \\max_{v\\in V(G)}d_f(v).\n$$",
+      "id": "overlap_and_defect",
+      "lean_fragment": "noncomputable def GoddardXu.vertexDefect {m a k : ℕ}\n    (f : Fin m × Fin a → Fin k → ℝ) (v : Fin m × Fin a) : ℝ :=\n  ∑ w ∈ (SimpleGraph.completeEquipartiteGraph m a).neighborFinset v,\n    ∑ j, min (f v j) (f w j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $D(G,k)$ for the minimum defect over all such colorings. Conjecture 2 asserts that for every $m,a,k$,\n$$\nD(K_a^{(m)},k)=\\bigl(\\lceil m/k\\rceil-1\\bigr)a.\n$$",
+      "id": "proposed_value",
+      "lean_fragment": "noncomputable def GoddardXu.conjecturedDefect (m a k : ℕ) : ℝ :=\n  ((((m + k - 1) / k - 1) * a : ℕ) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This means that some fractional coloring has every vertex defect at most the proposed value",
+      "id": "attainment_upper_bound",
+      "lean_fragment": "    (∃ f : Fin m × Fin a → Fin k → ℝ,\n      GoddardXu.isFractionalColoring f ∧\n        ∀ v, GoddardXu.vertexDefect f v ≤ GoddardXu.conjecturedDefect m a k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every fractional coloring has a vertex whose defect is at least that value.",
+      "id": "universal_lower_bound",
+      "lean_fragment": "    (∀ f : Fin m × Fin a → Fin k → ℝ,\n      GoddardXu.isFractionalColoring f →\n        ∃ v, GoddardXu.conjecturedDefect m a k ≤ GoddardXu.vertexDefect f v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fb11b682df398531cb4db1d52fcc82182e5201e8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records both attainment and the universal lower bound. Giving each vertex unit weight on its ordinary color preserves defect and yields a feasible coloring with maximum defect three where the conjecture predicts four.",
+      "credit": "Wayne Goddard and Honghai Xu proposed Conjecture 2. The fixed Trureturing dossier supplies the counterexample through its split ordinary coloring. Yuki Goto and Yoshio Sano relate ordinary defect to all-rebel utility.",
+      "motivation": "The conjecture asks whether splitting color weights can lower the worst vertex overlap below the value obtained by distributing whole parts among the available colors.",
+      "statement": "Let $m,a,k$ be positive integers, and let $G=K_a^{(m)}$ be the complete multipartite graph with $m$ parts of size $a$. A fractional $k$-coloring assigns each vertex $v$ weights $f_1(v),\\ldots,f_k(v)\\ge 0$ with $\\sum_{j=1}^k f_j(v)=1$. If $N_G(v)$ is the neighbor set of $v$, the vertex defect and the defect of the coloring are\n$$\nd_f(v)=\\sum_{w\\in N_G(v)}\\sum_{j=1}^k\\min\\{f_j(v),f_j(w)\\},\n\\qquad \\max_{v\\in V(G)}d_f(v).\n$$\nWrite $D(G,k)$ for the minimum defect over all such colorings. Conjecture 2 asserts that for every $m,a,k$,\n$$\nD(K_a^{(m)},k)=\\bigl(\\lceil m/k\\rceil-1\\bigr)a.\n$$\nThis means that some fractional coloring has every vertex defect at most the proposed value and that every fractional coloring has a vertex whose defect is at least that value.",
+      "title": "Goddard–Xu conjecture on minimum fractional defect in complete multipartite graphs with equal parts"
+    },
+    "zh": {
+      "contribution": "形式化同时表述猜想值可达到以及它对所有分数着色的下界。每个顶点在其普通颜色上取权重一，其余颜色取零，缺陷保持不变。所得分数着色的最大缺陷为三，低于猜想值四。",
+      "credit": "Wayne Goddard 和 Honghai Xu 提出猜想 2。Trureturing 的固定档案通过拆分普通着色给出反例。Yuki Goto 和 Yoshio Sano 说明了普通缺陷与全反叛者效用的关系。",
+      "motivation": "这一猜想问，允许顶点把权重分给多种颜色后，能否将最大顶点缺陷降到按整部均衡分配颜色所得的值以下。",
+      "statement": "设 $m,a,k$ 为正整数，令 $G=K_a^{(m)}$ 为有 $m$ 个部且每部有 $a$ 个顶点的完全多部图。一个分数 $k$ 着色为每个顶点 $v$ 分配权重 $f_1(v),\\ldots,f_k(v)\\ge 0$，且 $\\sum_{j=1}^k f_j(v)=1$。记 $N_G(v)$ 为 $v$ 的邻点集。顶点的缺陷和该着色的缺陷分别为\n$$\nd_f(v)=\\sum_{w\\in N_G(v)}\\sum_{j=1}^k\\min\\{f_j(v),f_j(w)\\},\n\\qquad \\max_{v\\in V(G)}d_f(v).\n$$\n记 $D(G,k)$ 为所有这类着色中的最小缺陷。猜想 2 断言，对任意 $m,a,k$ 都有\n$$\nD(K_a^{(m)},k)=\\bigl(\\lceil m/k\\rceil-1\\bigr)a.\n$$\n也就是说，存在一个分数着色使每个顶点的缺陷至多为猜想值，而且对每个分数着色，都有一个顶点的缺陷至少为猜想值。",
+      "title": "Goddard–Xu 关于各部大小相同的完全多部图最小分数缺陷的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-211219-7DD8-EqualPartMultipartiteFractionalDefect",
+  "review_scope": {
+    "boundary_cases": "The one-part case has an empty neighbor sum. A single color forces weight one and defect (m−1)a. If the palette has at least as many colors as parts, distinct part colors attain zero.",
+    "correspondence": {
+      "conclusion": "The existential conjunct provides a feasible coloring at most the bound. The universal conjunct requires a vertex at least at the bound for each feasible coloring.",
+      "correspondence": "Every coloring has a maximizing vertex on this finite nonempty graph. The feasible product of simplices is compact and the maximum defect is continuous, so the minimum is attained and the source equality is equivalent to both conjuncts.",
+      "definitions": "Sections 1 and 2, printed pages 1 and 3, use nonnegative real weights of total one and sum coordinatewise minima over neighbors. Defect is the maximum over vertices.",
+      "hypotheses": "The part count, common part size and palette size are all positive integers. The graph has all cross-part edges and independent parts, with zero weights allowed.",
+      "reviewer": "site-review-iwcZv1rqO9q9iK05mQocZdQzJ7vuBOqRl7ltPscbdOg",
+      "scope": "The target covers the complete numbered conjecture over all positive triples. The source proves special cases. The subsequent conjectural identity for arbitrary graph compositions is a separate claim.",
+      "source_statement": "Goddard–Xu, arXiv:1702.01442v2, Section 3.3, Conjecture 2, printed page 8, asserts the ceiling formula for the minimum fractional defect of the complete equipartite graph."
+    },
+    "dependencies": "The frozen target uses Mathlib adjacency, finite sums, arithmetic and real minimum. The later refutation uses a fixed Trureturing ordinary witness and the same neighbor set, with the monochromatic transfer justified by the original definitions.",
+    "domains": "Vertices range over Fin m × Fin a and available colors over Fin k. Index j in Fin k corresponds to the source color numbered j plus one. The weights range over the reals and may vary within each part.",
+    "nonvacuity": "Positivity makes both the vertex set and palette nonempty. Unit weight on any fixed palette element provides a feasible assignment, and the finite vertex maximum is attained.",
+    "preparer": "site-publication-fb11b682df398531cb4db1d52fcc82182e5201e8",
+    "reviewer": "site-review-iwcZv1rqO9q9iK05mQocZdQzJ7vuBOqRl7ltPscbdOg",
+    "source_sha256": "ca5a2c648c1e1b8ebb114f3ebc804722c6ff3a7d17ec41dc582d6ba75ec7e563",
+    "target_digest": "4ad44aff78386e40460980a79a6bbb0b1ed1de4564300ae61c3199e86d4d62bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wayne Goddard",
+      "Honghai Xu"
+    ],
+    "locator": "Section 3.3, Conjecture 2, printed page 8 of arXiv version 2. Sections 1 and 2, printed pages 1 and 3, define overlap, vertex defect, and minimum defect.",
+    "path": "README.md",
+    "prior_credit": "Trureturing's fixed ordinary-coloring theorem supplies a three-color assignment with defect at most three on four parts of size four. Giving every vertex weight one on its assigned color gives the fractional counterexample recorded in the accompanying dossier. Goto and Sano explain the connection between the fashion game with all players rebels and ordinary defect.",
+    "revision": "fb11b682df398531cb4db1d52fcc82182e5201e8",
+    "sha256": "ca5a2c648c1e1b8ebb114f3ebc804722c6ff3a7d17ec41dc582d6ba75ec7e563"
+  },
+  "source_digest": "ca5a2c648c1e1b8ebb114f3ebc804722c6ff3a7d17ec41dc582d6ba75ec7e563",
+  "sources": {
+    "README.md": {
+      "sha256": "ca5a2c648c1e1b8ebb114f3ebc804722c6ff3a7d17ec41dc582d6ba75ec7e563"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Each vertex receives nonnegative weights over the palette with total weight one. -/\ndef GoddardXu.isFractionalColoring {m a k : ℕ}\n    (f : Fin m × Fin a → Fin k → ℝ) : Prop :=\n  (∀ v j, 0 ≤ f v j) ∧ ∀ v, ∑ j, f v j = 1\n\n/-- The overlap of a vertex with its neighbors, summed over the palette. -/\nnoncomputable def GoddardXu.vertexDefect {m a k : ℕ}\n    (f : Fin m × Fin a → Fin k → ℝ) (v : Fin m × Fin a) : ℝ :=\n  ∑ w ∈ (SimpleGraph.completeEquipartiteGraph m a).neighborFinset v,\n    ∑ j, min (f v j) (f w j)\n\n/-- The proposed value `(⌈m / k⌉ - 1) * a` for positive `m` and `k`. -/\nnoncomputable def GoddardXu.conjecturedDefect (m a k : ℕ) : ℝ :=\n  ((((m + k - 1) / k - 1) * a : ℕ) : ℝ)\n\n/-- Goddard–Xu, arXiv:1702.01442v2, Conjecture 2.\nThe two clauses give a coloring at the proposed bound and a lower bound for every coloring. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m a k : ℕ), 0 < m → 0 < a → 0 < k →\n    (∃ f : Fin m × Fin a → Fin k → ℝ,\n      GoddardXu.isFractionalColoring f ∧\n        ∀ v, GoddardXu.vertexDefect f v ≤ GoddardXu.conjecturedDefect m a k) ∧\n    (∀ f : Fin m × Fin a → Fin k → ℝ,\n      GoddardXu.isFractionalColoring f →\n        ∃ v, GoddardXu.conjecturedDefect m a k ≤ GoddardXu.vertexDefect f v)\n",
+    "state": "preparing",
+    "target_digest": "4ad44aff78386e40460980a79a6bbb0b1ed1de4564300ae61c3199e86d4d62bc"
+  },
+  "target_id": "proposition"
+}
